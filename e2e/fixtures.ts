@@ -3,6 +3,8 @@ import type { ChatExport, Message } from '../src/core/model.ts';
 
 export interface State {
   baseURL: string;
+  /** The same chats, created in Italian, on a server with APP_LANGUAGE=en. */
+  englishURL: string;
   chats: Record<'waPrivate' | 'tgGroup' | 'longYear' | 'revoked' | 'empty' | 'unreadable', { id: string; slug: string; password: string }>;
 }
 
