@@ -152,8 +152,8 @@
   <h1 class="brand"><span class="logo" aria-hidden="true"></span>{ADMIN.title}</h1>
   {#if screen === 'ready'}
     <nav>
-      <a class:on={route.name !== 'new'} aria-current={route.name !== 'new' ? 'page' : undefined} href={routePath({ name: 'list' })} onclick={(e) => { e.preventDefault(); go(routePath({ name: 'list' })); }}>Chat</a>
-      <a class:on={route.name === 'new'} aria-current={route.name === 'new' ? 'page' : undefined} href={routePath({ name: 'new' })} onclick={(e) => { e.preventDefault(); go(routePath({ name: 'new' })); }}>+ Nuova</a>
+      <a class:on={route.name !== 'new'} aria-current={route.name !== 'new' ? 'page' : undefined} href={routePath({ name: 'list' })} onclick={(e) => { e.preventDefault(); go(routePath({ name: 'list' })); }}>{ADMIN.chats}</a>
+      <a class:on={route.name === 'new'} aria-current={route.name === 'new' ? 'page' : undefined} href={routePath({ name: 'new' })} onclick={(e) => { e.preventDefault(); go(routePath({ name: 'new' })); }}>{ADMIN.newChat}</a>
       <button type="button" onclick={() => void logout()}>{ADMIN.logout}</button>
     </nav>
   {/if}

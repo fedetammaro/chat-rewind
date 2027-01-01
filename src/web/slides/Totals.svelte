@@ -3,18 +3,19 @@
   import type { YearStats } from '../../core/stats/types.ts';
   import { coverageNote, fmtInt, fmtPct, peopleLabel } from '../lib/format.ts';
   import SlideFrame, { rise } from './SlideFrame.svelte';
+  import { SLIDES_TEXT } from './copy.ts';
 
   let { stats }: { stats: YearStats } = $props();
   const note = $derived(coverageNote(stats.coverage));
   const senders = $derived(Object.entries(stats.totals.bySender).sort((a, b) => b[1] - a[1]));
+  const heading = $derived(SLIDES_TEXT.totals(peopleLabel(stats), stats.year));
 </script>
 
 <SlideFrame>
   <h2 in:fly|global={rise(0)}>
-    {peopleLabel(stats)}, nel {stats.year} vi siete scritti
-    <span class="hero">{fmtInt(stats.totals.messages)}</span> messaggi
+    {heading[0]}<span class="hero">{fmtInt(stats.totals.messages)}</span>{heading[1]}
   </h2>
-  <p class="perday" in:fly|global={rise(1)}>In media {fmtInt(Math.round(stats.totals.perDay))} al giorno</p>
+  <p class="perday" in:fly|global={rise(1)}>{SLIDES_TEXT.perDay(fmtInt(Math.round(stats.totals.perDay)))}</p>
   <ul in:fly|global={rise(2)}>
     {#each senders as [name, count] (name)}
       <li><span>{name}</span><strong>{fmtInt(count)} ({fmtPct(count / stats.totals.messages)})</strong></li>

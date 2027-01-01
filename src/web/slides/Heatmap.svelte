@@ -4,6 +4,7 @@
   import { coverageNote } from '../lib/format.ts';
   import { heatScale, type HeatLevel } from './rules.ts';
   import SlideFrame, { rise } from './SlideFrame.svelte';
+  import { SLIDES_TEXT } from './copy.ts';
 
   let { stats }: { stats: YearStats } = $props();
   const note = $derived(coverageNote(stats.coverage));
@@ -21,14 +22,14 @@
 </script>
 
 <SlideFrame>
-  <h2 in:fly|global={rise(0)}>Il vostro anno, giorno per giorno</h2>
+  <h2 in:fly|global={rise(0)}>{SLIDES_TEXT.heatmap}</h2>
   <div class="grid" in:fly|global={rise(1)} aria-hidden="true">
     {#each days as d (d.date)}
       <div data-day={d.date} class="cell lvl-{d.lvl}" style:grid-row={d.row} style:grid-column={d.col}></div>
     {/each}
   </div>
   <div class="legend" data-testid="heat-legend" in:fly|global={rise(2)}>
-    <span class="unit">messaggi al giorno</span>
+    <span class="unit">{SLIDES_TEXT.heatmapUnit}</span>
     {#each scale.legend as r (r.level)}
       <span data-level={r.level}><i class="lvl-{r.level}"></i>{r.label}</span>
     {/each}

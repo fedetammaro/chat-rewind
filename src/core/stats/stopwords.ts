@@ -16,6 +16,8 @@ const EN = `the a an and or but if then than so as of at by for with about again
 i me my myself we our ours ourselves you your yours yourself yourselves he him his himself she her hers herself it its itself they them their theirs themselves
 what which who whom this that these those am is are was were be been being have has had having do does did doing will would shall should can could may might must
 here there when where why how all any both each few more most other some such nor not only own same too very just also now get got its let lets
-dont cant wont didnt doesnt isnt arent wasnt werent havent hasnt hadnt im ive ill youre youve thats theres`;
+dont cant wont didnt doesnt isnt arent wasnt werent havent hasnt hadnt im ive ill youre youve thats theres
+couldnt shouldnt wouldnt hes shes theyre whats hows lemme gimme
+yes yeah yep yup nope nah gonna wanna gotta like really hey well thanks thank thx please pls omg idk tbh btw`;
 
 export const STOPWORDS: ReadonlySet<string> = new Set(`${IT} ${EN}`.split(/\s+/).filter(Boolean));

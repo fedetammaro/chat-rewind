@@ -3,6 +3,7 @@
   import type { YearStats } from '../../core/stats/types.ts';
   import { coverageNote, peopleLabel } from '../lib/format.ts';
   import SlideFrame, { rise } from './SlideFrame.svelte';
+  import { SLIDES_TEXT } from './copy.ts';
 
   let { stats }: { stats: YearStats } = $props();
   const note = $derived(coverageNote(stats.coverage));
@@ -10,7 +11,7 @@
 
 <SlideFrame>
   <h1>
-    <span class="kicker" in:fly|global={rise(0)}>Il vostro {stats.year} su {stats.app === 'whatsapp' ? 'WhatsApp' : 'Telegram'}</span>
+    <span class="kicker" in:fly|global={rise(0)}>{SLIDES_TEXT.intro(stats.year, stats.app)}</span>
     <span class="people" in:fly|global={rise(1)}>{peopleLabel(stats)}</span>
   </h1>
   {#if note}<p class="note" in:fly|global={rise(2)}>{note}</p>{/if}

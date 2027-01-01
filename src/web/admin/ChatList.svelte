@@ -1,12 +1,13 @@
 <script lang="ts">
+  import { LOCALE } from '../lib/lang.ts';
   import { ADMIN, APP_LABEL, KIND_LABEL } from './copy.ts';
   import type { OpenChat } from './ops.ts';
   import { routePath } from './router.ts';
 
   let { chats, onNavigate }: { chats: OpenChat[]; onNavigate: (path: string) => void } = $props();
   const title = (c: OpenChat): string => c.meta?.title ?? ADMIN.unreadable;
-  const sorted = $derived([...chats].sort((a, b) => title(a).localeCompare(title(b), 'it')));
-  const fmt = new Intl.DateTimeFormat('it-IT', { dateStyle: 'short', timeStyle: 'short', timeZone: 'Europe/Rome' });
+  const sorted = $derived([...chats].sort((a, b) => title(a).localeCompare(title(b), LOCALE)));
+  const fmt = new Intl.DateTimeFormat(LOCALE, { dateStyle: 'short', timeStyle: 'short', timeZone: 'Europe/Rome' });
 </script>
 
 {#if chats.length === 0}
@@ -14,7 +15,7 @@
 {:else}
   <div class="card"><table>
     <thead>
-      <tr><th>Titolo</th><th>App</th><th>Tipo</th><th>Anni</th><th>Visite</th><th>Ultima apertura</th><th>Stato</th></tr>
+      <tr><th>{ADMIN.chatTitle}</th><th>{ADMIN.app}</th><th>{ADMIN.kind}</th><th>{ADMIN.years}</th><th>{ADMIN.views}</th><th>{ADMIN.lastOpened}</th><th>{ADMIN.status}</th></tr>
     </thead>
     <tbody>
       {#each sorted as c (c.summary.id)}
@@ -27,7 +28,7 @@
           <td>{c.summary.views}</td>
           <td>{c.summary.lastViewedAt === null ? '' : fmt.format(c.summary.lastViewedAt)}</td>
           <td>
-            {#if c.summary.revokedAt !== null}<span class="badge neutral">Revocata</span>{/if}
+            {#if c.summary.revokedAt !== null}<span class="badge neutral">{ADMIN.revokedBadge}</span>{/if}
             {#if !c.meta}<span class="badge warn">{ADMIN.needsRepair}</span>{/if}
           </td>
         </tr>

@@ -3,12 +3,13 @@
   import type { YearStats } from '../../core/stats/types.ts';
   import { fmtYearOverYear } from '../lib/format.ts';
   import SlideFrame, { rise } from './SlideFrame.svelte';
+  import { SLIDES_TEXT } from './copy.ts';
 
   let { stats }: { stats: YearStats } = $props();
 </script>
 
 <SlideFrame>
-  <h2 in:fly|global={rise(0)}>Rispetto all'anno scorso</h2>
+  <h2 in:fly|global={rise(0)}>{SLIDES_TEXT.yearOverYear}</h2>
   {#if stats.previousYear}
     <p class="hero" in:fly|global={rise(1)}>{fmtYearOverYear(stats.previousYear, stats.year)}</p>
   {/if}

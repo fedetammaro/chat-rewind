@@ -7,7 +7,7 @@ const hash = await hashAdminPassword('config-test-pw');
 describe('readConfig', () => {
   it('applies defaults', () => {
     expect(readConfig({ ADMIN_PASSWORD_HASH: hash })).toEqual({
-      port: 3000, dbPath: '/data/rewind.sqlite', webRoot: 'dist/web', adminPasswordHash: hash,
+      port: 3000, dbPath: '/data/rewind.sqlite', webRoot: 'dist/web', adminPasswordHash: hash, lang: 'it',
     });
   });
 
@@ -30,6 +30,14 @@ describe('readConfig', () => {
 
   it.each(['0', '70000', 'abc', '', '80.5'])('rejects PORT=%j', (port) => {
     expect(() => readConfig({ ADMIN_PASSWORD_HASH: hash, PORT: port })).toThrow(/PORT/);
+  });
+
+  it.each([[undefined, 'it'], ['', 'it'], ['it', 'it'], ['en', 'en']])('reads APP_LANGUAGE=%j as %s', (value, lang) => {
+    expect(readConfig({ ADMIN_PASSWORD_HASH: hash, APP_LANGUAGE: value }).lang).toBe(lang);
+  });
+
+  it.each(['EN', 'english', 'fr', ' en'])('rejects APP_LANGUAGE=%j', (value) => {
+    expect(() => readConfig({ ADMIN_PASSWORD_HASH: hash, APP_LANGUAGE: value })).toThrow('APP_LANGUAGE must be it or en');
   });
 
   it('never leaks the hash in an error', () => {

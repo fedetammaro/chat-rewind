@@ -1,6 +1,8 @@
+import { isLang, LANGUAGES } from '../core/lang.ts';
+import type { Lang } from '../core/lang.ts';
 import { isAdminPasswordHash } from './password.ts';
 
-export interface Config { port: number; dbPath: string; webRoot: string; adminPasswordHash: string }
+export interface Config { port: number; dbPath: string; webRoot: string; adminPasswordHash: string; lang: Lang }
 
 /** Error messages name the variable only, never its value. */
 export function readConfig(env: Record<string, string | undefined>): Config {
@@ -12,5 +14,7 @@ export function readConfig(env: Record<string, string | undefined>): Config {
   if (!isAdminPasswordHash(adminPasswordHash)) {
     throw new Error('ADMIN_PASSWORD_HASH is not a valid hash (generate it with npm run hash-admin-password)');
   }
-  return { port, dbPath: env.DB_PATH ?? '/data/rewind.sqlite', webRoot: env.WEB_ROOT ?? 'dist/web', adminPasswordHash };
+  const lang = env.APP_LANGUAGE || 'it'; // an empty line in .env means the default too
+  if (!isLang(lang)) throw new Error(`APP_LANGUAGE must be ${LANGUAGES.join(' or ')}`);
+  return { port, dbPath: env.DB_PATH ?? '/data/rewind.sqlite', webRoot: env.WEB_ROOT ?? 'dist/web', adminPasswordHash, lang };
 }

@@ -34,6 +34,10 @@ describe('text stats', () => {
       'lol kek asd xd xdd lmao').split(' ');
     expect(topWords(loc([m('2026-01-01 10:00', 'A', fillers.join(' '))]))).toEqual([]);
   });
+  it('excludes English chat filler, whatever the interface language is', () => {
+    const fillers = 'yeah yep nope gonna wanna gotta like really okay hey well thanks please yes she\'s don\'t';
+    expect(topWords(loc([m('2026-01-01 10:00', 'A', fillers)]))).toEqual([]);
+  });
   it('excludes laughs of any length and case', () => {
     const laughs = 'ahah ahahahahha haha eheh ihih ahhh ahi ehi aho AHAHAH Ahahah';
     expect(topWords(loc([m('2026-01-01 10:00', 'A', laughs)]))).toEqual([]);

@@ -13,7 +13,7 @@ try {
 }
 
 const store = openStore(config.dbPath, Date.now);
-const app = createApp({ store, now: Date.now, adminPasswordHash: config.adminPasswordHash, webRoot: config.webRoot });
+const app = createApp({ store, now: Date.now, adminPasswordHash: config.adminPasswordHash, webRoot: config.webRoot, lang: config.lang });
 const server = serve({ fetch: app.fetch, port: config.port }, (info) => console.log(`listening on ${info.port}`));
 
 const SHUTDOWN_GRACE_MS = 3000; // well under Docker's 10 s stop timeout

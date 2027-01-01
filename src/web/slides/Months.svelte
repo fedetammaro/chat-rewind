@@ -3,14 +3,16 @@
   import type { YearStats } from '../../core/stats/types.ts';
   import SlideFrame, { rise } from './SlideFrame.svelte';
   import Quote from './Quote.svelte';
+  import { SLIDES_TEXT } from './copy.ts';
+  import { LOCALE } from '../lib/lang.ts';
 
   let { stats }: { stats: YearStats } = $props();
-  const monthName = new Intl.DateTimeFormat('it-IT', { timeZone: 'UTC', month: 'long' });
+  const monthName = new Intl.DateTimeFormat(LOCALE, { timeZone: 'UTC', month: 'long' });
   const cards = $derived(stats.firstOfMonth.flatMap((q, m) => (q ? [{ q, m }] : [])));
 </script>
 
 <SlideFrame>
-  <h2 in:fly|global={rise(0)}>Il primo messaggio di ogni mese</h2>
+  <h2 in:fly|global={rise(0)}>{SLIDES_TEXT.months}</h2>
   <div class="grid" in:fly|global={rise(1)}>
     {#each cards as { q, m }, i (m)}
       <div data-month={m}>

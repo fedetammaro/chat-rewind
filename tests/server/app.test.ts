@@ -1,3 +1,5 @@
+import { copyFileSync, rmSync } from 'node:fs';
+import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { makeApp } from './helpers.ts';
 
@@ -19,6 +21,22 @@ describe('static pages', () => {
     const js = await app.request('/assets/app.js');
     expect(js.status).toBe(200);
     expect(await js.text()).toBe('console.log(1);');
+  });
+
+  it.each(['it', 'en'] as const)('marks both pages with the chosen language: %s', async (lang) => {
+    const { app, webRoot } = makeApp({ lang });
+    for (const page of ['viewer', 'admin']) copyFileSync(`src/web/${page}/index.html`, join(webRoot, page, 'index.html'));
+    for (const path of ['/r/x', '/admin', '/admin/chats/1']) {
+      const res = await app.request(path);
+      expect(res.headers.get('Content-Type'), path).toMatch(/^text\/html; charset=utf-8$/i);
+      expect(await res.text(), path).toContain(`<html lang="${lang}">`);
+    }
+  });
+
+  it('answers 404 when the web app is not built', async () => {
+    const { app, webRoot } = makeApp();
+    rmSync(join(webRoot, 'viewer/index.html'));
+    expect((await app.request('/r/x')).status).toBe(404);
   });
 
   it('rejects path traversal with 404', async () => {

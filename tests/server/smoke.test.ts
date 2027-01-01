@@ -80,4 +80,15 @@ describe('main.ts', () => {
     expect(code).not.toBe(0);
     expect(await err).toMatch(/ADMIN_PASSWORD_HASH/);
   }, 20_000);
+
+  it('exits non-zero naming APP_LANGUAGE when it is not a supported language', async () => {
+    const child = start({
+      PORT: String(await freePort()), DB_PATH: join(mkdtempSync(join(tmpdir(), 'rewind-smoke-')), 'x.sqlite'),
+      ADMIN_PASSWORD_HASH: await hashAdminPassword('smoke-pw'), APP_LANGUAGE: 'klingon',
+    });
+    const err = collect(child, 'stderr');
+    const code = await new Promise((r) => child.once('close', r));
+    expect(code).not.toBe(0);
+    expect(await err).toMatch(/APP_LANGUAGE must be it or en/);
+  }, 20_000);
 });
