@@ -1,0 +1,10 @@
+.superpowers/
+node_modules/
+coverage/
+.env
+data/
+dist/web/*
+!dist/web/.gitkeep
+test-results/
+playwright-report/
+e2e/.state.json

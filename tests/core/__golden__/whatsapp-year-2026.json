@@ -1,0 +1,235 @@
+{
+  "version": 1,
+  "year": 2026,
+  "app": "whatsapp",
+  "kind": "private",
+  "title": "Chiara",
+  "coverage": {
+    "first": 1767222060000,
+    "last": 1798757940000,
+    "fullYear": true
+  },
+  "totals": {
+    "messages": 23,
+    "perDay": 0.06301369863013699,
+    "bySender": {
+      "Chiara": 12,
+      "Owner": 11
+    }
+  },
+  "hourHistogram": [
+    3,
+    2,
+    1,
+    2,
+    1,
+    0,
+    0,
+    0,
+    1,
+    2,
+    2,
+    2,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    2,
+    0,
+    2,
+    0,
+    0,
+    1
+  ],
+  "busiestHour": {
+    "hour": 0,
+    "count": 3
+  },
+  "weekdayHistogram": [
+    2,
+    4,
+    0,
+    7,
+    4,
+    2,
+    4
+  ],
+  "busiestWeekday": {
+    "weekday": 3,
+    "count": 7
+  },
+  "busiestDay": {
+    "date": "2026-01-01",
+    "count": 6,
+    "first": {
+      "ts": 1767222060000,
+      "sender": "Chiara",
+      "text": "Buon anno!!! 🎉"
+    }
+  },
+  "heatmap": {
+    "2026-01-01": 6,
+    "2026-01-02": 2,
+    "2026-01-03": 2,
+    "2026-02-10": 2,
+    "2026-03-29": 2,
+    "2026-05-05": 2,
+    "2026-07-20": 2,
+    "2026-10-25": 2,
+    "2026-12-25": 2,
+    "2026-12-31": 1
+  },
+  "longestStreak": {
+    "days": 3,
+    "start": "2026-01-01",
+    "end": "2026-01-03"
+  },
+  "topEmoji": [
+    {
+      "key": "❤",
+      "count": 2
+    },
+    {
+      "key": "🎄",
+      "count": 1
+    },
+    {
+      "key": "🎉",
+      "count": 1
+    },
+    {
+      "key": "😂",
+      "count": 1
+    },
+    {
+      "key": "😭",
+      "count": 1
+    }
+  ],
+  "topWords": [
+    {
+      "key": "anno",
+      "count": 3
+    },
+    {
+      "key": "buon",
+      "count": 3
+    },
+    {
+      "key": "natale",
+      "count": 2
+    },
+    {
+      "key": "sveglio",
+      "count": 2
+    },
+    {
+      "key": "auguri",
+      "count": 1
+    },
+    {
+      "key": "brindisi",
+      "count": 1
+    },
+    {
+      "key": "cambiata",
+      "count": 1
+    },
+    {
+      "key": "colazione",
+      "count": 1
+    },
+    {
+      "key": "detto",
+      "count": 1
+    },
+    {
+      "key": "dormire",
+      "count": 1
+    }
+  ],
+  "firstOfYear": {
+    "ts": 1767222060000,
+    "sender": "Chiara",
+    "text": "Buon anno!!! 🎉"
+  },
+  "firstOfMonth": [
+    {
+      "ts": 1767222060000,
+      "sender": "Chiara",
+      "text": "Buon anno!!! 🎉"
+    },
+    {
+      "ts": 1770744600000,
+      "sender": "Chiara",
+      "text": "guarda che neve",
+      "media": "video"
+    },
+    {
+      "ts": 1774744200000,
+      "sender": "Owner",
+      "text": "ancora sveglio"
+    },
+    null,
+    {
+      "ts": 1777971600000,
+      "sender": "Owner",
+      "text": "contratto.pdf",
+      "media": "file"
+    },
+    null,
+    {
+      "ts": 1784572200000,
+      "sender": "Chiara",
+      "text": "Vacanze al mare! https://example.com/spiaggia"
+    },
+    null,
+    null,
+    {
+      "ts": 1792883700000,
+      "sender": "Chiara",
+      "text": "un'ora in più di sonno stanotte"
+    },
+    null,
+    {
+      "ts": 1798196400000,
+      "sender": "Owner",
+      "text": "Buon Natale ❤️"
+    }
+  ],
+  "nightOwl": {
+    "share": 0.391304347826087,
+    "latest": {
+      "ts": 1792897200000,
+      "sender": "Owner",
+      "text": "e io la passo sveglio"
+    }
+  },
+  "starters": {
+    "Chiara": 8,
+    "Owner": 3
+  },
+  "replyMedianSeconds": {
+    "Chiara": 1200,
+    "Owner": 900
+  },
+  "repliesReceived": {
+    "Chiara": 2,
+    "Owner": 1
+  },
+  "media": {
+    "photo": 1,
+    "video": 1,
+    "voice": 2,
+    "voiceSeconds": null,
+    "sticker": 1,
+    "gif": 1,
+    "file": 1,
+    "other": 1,
+    "links": 1
+  },
+  "reactions": null,
+  "titles": []
+}

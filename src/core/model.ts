@@ -1,0 +1,19 @@
+export type App = 'telegram' | 'whatsapp';
+export type ChatKind = 'private' | 'group';
+export type MediaKind = 'photo' | 'video' | 'voice' | 'sticker' | 'gif' | 'file' | 'other';
+export interface Reaction { emoji: string; from: string }
+export interface Message {
+  ts: number; // epoch ms
+  sender: string;
+  text: string; // the sender's own text only; '' if none
+  media?: MediaKind;
+  voiceSeconds?: number; // Telegram voice notes only
+  stickerEmoji?: string;
+  replyTo?: string; // display name of the replied-to sender, when resolvable
+  reactions?: Reaction[];
+}
+// messages sorted by ts; participants sorted by localeCompare('it')
+export interface ChatExport { app: App; title: string; participants: string[]; messages: Message[] }
+export class ParseError extends Error {
+  override name = 'ParseError';
+}

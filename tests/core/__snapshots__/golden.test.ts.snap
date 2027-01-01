@@ -1,0 +1,8 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`golden pipeline > 2026 vs 2025 comparison is stable 1`] = `
+{
+  "deltaPct": 500,
+  "messages": 5,
+}
+`;

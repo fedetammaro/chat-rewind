@@ -1,0 +1,8 @@
+.git
+.superpowers
+node_modules
+coverage
+data
+.env
+tests
+docs

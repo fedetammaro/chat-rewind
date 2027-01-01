@@ -1,0 +1,300 @@
+{
+  "version": 1,
+  "year": 2026,
+  "app": "telegram",
+  "kind": "group",
+  "title": "Pizza del venerdì",
+  "coverage": {
+    "first": 1767223800000,
+    "last": 1798757940000,
+    "fullYear": true
+  },
+  "totals": {
+    "messages": 30,
+    "perDay": 0.0821917808219178,
+    "bySender": {
+      "Marco": 9,
+      "Sara": 9,
+      "Giulia": 11,
+      "Deleted account": 1
+    }
+  },
+  "hourHistogram": [
+    2,
+    3,
+    0,
+    1,
+    1,
+    0,
+    0,
+    2,
+    0,
+    1,
+    3,
+    0,
+    3,
+    0,
+    1,
+    0,
+    1,
+    0,
+    2,
+    3,
+    2,
+    1,
+    2,
+    2
+  ],
+  "busiestHour": {
+    "hour": 1,
+    "count": 3
+  },
+  "weekdayHistogram": [
+    0,
+    2,
+    6,
+    5,
+    6,
+    6,
+    5
+  ],
+  "busiestWeekday": {
+    "weekday": 2,
+    "count": 6
+  },
+  "busiestDay": {
+    "date": "2026-01-02",
+    "count": 4,
+    "first": {
+      "ts": 1767344400000,
+      "sender": "Giulia",
+      "text": "Pizza stasera?"
+    }
+  },
+  "heatmap": {
+    "2026-01-01": 3,
+    "2026-01-02": 4,
+    "2026-01-03": 1,
+    "2026-01-04": 1,
+    "2026-02-14": 2,
+    "2026-03-10": 2,
+    "2026-03-29": 2,
+    "2026-04-15": 2,
+    "2026-05-01": 2,
+    "2026-06-20": 2,
+    "2026-07-15": 1,
+    "2026-09-05": 1,
+    "2026-10-25": 2,
+    "2026-11-11": 3,
+    "2026-12-24": 1,
+    "2026-12-31": 1
+  },
+  "longestStreak": {
+    "days": 4,
+    "start": "2026-01-01",
+    "end": "2026-01-04"
+  },
+  "topEmoji": [
+    {
+      "key": "🎉",
+      "count": 3
+    },
+    {
+      "key": "😂",
+      "count": 3
+    },
+    {
+      "key": "❤",
+      "count": 2
+    },
+    {
+      "key": "🍕",
+      "count": 1
+    }
+  ],
+  "topWords": [
+    {
+      "key": "pizza",
+      "count": 5
+    },
+    {
+      "key": "anno",
+      "count": 2
+    },
+    {
+      "key": "buon",
+      "count": 2
+    },
+    {
+      "key": "auguri",
+      "count": 1
+    },
+    {
+      "key": "balcone",
+      "count": 1
+    },
+    {
+      "key": "bello",
+      "count": 1
+    },
+    {
+      "key": "biglietti",
+      "count": 1
+    },
+    {
+      "key": "buongiorno",
+      "count": 1
+    },
+    {
+      "key": "caffè",
+      "count": 1
+    },
+    {
+      "key": "cambio",
+      "count": 1
+    }
+  ],
+  "firstOfYear": {
+    "ts": 1767223800000,
+    "sender": "Marco",
+    "text": "Buon anno!!! 🎉🎉"
+  },
+  "firstOfMonth": [
+    {
+      "ts": 1767223800000,
+      "sender": "Marco",
+      "text": "Buon anno!!! 🎉🎉"
+    },
+    {
+      "ts": 1771095600000,
+      "sender": "Marco",
+      "text": "",
+      "media": "voice"
+    },
+    {
+      "ts": 1773124200000,
+      "sender": "Giulia",
+      "text": "Buongiorno! Caffè?"
+    },
+    {
+      "ts": 1776268800000,
+      "sender": "Giulia",
+      "text": "guardate",
+      "media": "video"
+    },
+    {
+      "ts": 1777629600000,
+      "sender": "Sara",
+      "text": "programma",
+      "media": "file"
+    },
+    {
+      "ts": 1781985600000,
+      "sender": "Marco",
+      "text": "Biglietti qui: https://example.com/concerto"
+    },
+    {
+      "ts": 1784116800000,
+      "sender": "Giulia",
+      "text": "",
+      "media": "file"
+    },
+    null,
+    {
+      "ts": 1788616800000,
+      "sender": "Marco",
+      "text": "Settembre, si riparte"
+    },
+    {
+      "ts": 1792884600000,
+      "sender": "Sara",
+      "text": "Stanotte si dorme un'ora in più"
+    },
+    {
+      "ts": 1794420000000,
+      "sender": "Marco",
+      "text": "Cena sabato?"
+    },
+    {
+      "ts": 1798152600000,
+      "sender": "Giulia",
+      "text": "Buon Natale ❤️"
+    }
+  ],
+  "nightOwl": {
+    "share": 0.23333333333333334,
+    "latest": {
+      "ts": 1792898100000,
+      "sender": "Giulia",
+      "text": "Ancora sveglia, maledetto cambio d'ora"
+    }
+  },
+  "starters": {
+    "Marco": 6,
+    "Sara": 4,
+    "Giulia": 7,
+    "Deleted account": 0
+  },
+  "replyMedianSeconds": {
+    "Marco": 1800,
+    "Sara": 300,
+    "Giulia": 1800,
+    "Deleted account": 600
+  },
+  "repliesReceived": {
+    "Marco": 3,
+    "Sara": 0,
+    "Giulia": 1,
+    "Deleted account": 0
+  },
+  "media": {
+    "photo": 1,
+    "video": 2,
+    "voice": 2,
+    "voiceSeconds": 45,
+    "sticker": 1,
+    "gif": 1,
+    "file": 2,
+    "other": 0,
+    "links": 1
+  },
+  "reactions": {
+    "top": [
+      {
+        "key": "❤",
+        "count": 3
+      },
+      {
+        "key": "🔥",
+        "count": 2
+      },
+      {
+        "key": "👍",
+        "count": 1
+      }
+    ],
+    "bySender": {
+      "Marco": 4,
+      "Sara": 1,
+      "Giulia": 1
+    }
+  },
+  "titles": [
+    {
+      "sender": "Giulia",
+      "title": "chatterbox"
+    },
+    {
+      "sender": "Deleted account",
+      "title": "ghost"
+    },
+    {
+      "sender": "Marco",
+      "title": "novelist"
+    },
+    {
+      "sender": "Sara",
+      "title": "night-owl"
+    }
+  ]
+}

@@ -1,0 +1,656 @@
+{
+ "name": "Pizza del venerdì",
+ "type": "private_group",
+ "id": 4242,
+ "messages": [
+  {
+   "id": 1,
+   "type": "message",
+   "date": "2025-06-10T18:00:00",
+   "date_unixtime": "1749571200",
+   "from": "Giulia",
+   "from_id": "user101",
+   "text": "Ciao a tutti, benvenuti nel gruppo",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Ciao a tutti, benvenuti nel gruppo"
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "type": "message",
+   "date": "2025-06-10T18:05:00",
+   "date_unixtime": "1749571500",
+   "from": "Marco",
+   "from_id": "user102",
+   "text": "Ciao Giulia!",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Ciao Giulia!"
+    }
+   ],
+   "reply_to_message_id": 1
+  },
+  {
+   "id": 3,
+   "type": "message",
+   "date": "2025-11-20T21:00:00",
+   "date_unixtime": "1763668800",
+   "from": "Sara",
+   "from_id": "user103",
+   "text": "Chi viene alla cena?",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Chi viene alla cena?"
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "type": "message",
+   "date": "2025-11-20T21:10:00",
+   "date_unixtime": "1763669400",
+   "from": "Giulia",
+   "from_id": "user101",
+   "text": "Io ci sono",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Io ci sono"
+    }
+   ],
+   "reply_to_message_id": 3
+  },
+  {
+   "id": 5,
+   "type": "message",
+   "date": "2025-12-31T22:00:00",
+   "date_unixtime": "1767214800",
+   "from": "Giulia",
+   "from_id": "user101",
+   "text": "Pronti per il countdown?",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Pronti per il countdown?"
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "type": "message",
+   "date": "2026-01-01T00:30:00",
+   "date_unixtime": "1767223800",
+   "from": "Marco",
+   "from_id": "user102",
+   "text": "Buon anno!!! 🎉🎉",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Buon anno!!! 🎉🎉"
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "type": "message",
+   "date": "2026-01-01T00:45:00",
+   "date_unixtime": "1767224700",
+   "from": "Sara",
+   "from_id": "user103",
+   "text": "Auguri a tutti 🎉 ❤️",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Auguri a tutti 🎉 ❤️"
+    }
+   ],
+   "reply_to_message_id": 6
+  },
+  {
+   "id": 8,
+   "type": "message",
+   "date": "2026-01-01T01:10:00",
+   "date_unixtime": "1767226200",
+   "from": "Giulia",
+   "from_id": "user101",
+   "text": "fuochi dal balcone",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "fuochi dal balcone"
+    }
+   ],
+   "photo": "(File not included. Change data exporting settings to download.)",
+   "width": 1280,
+   "height": 960,
+   "reactions": [
+    {
+     "type": "emoji",
+     "count": 2,
+     "emoji": "❤",
+     "recent": [
+      {
+       "from": "Marco",
+       "from_id": "user102",
+       "date": ""
+      },
+      {
+       "from": "Sara",
+       "from_id": "user103",
+       "date": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 9,
+   "type": "message",
+   "date": "2026-01-02T10:00:00",
+   "date_unixtime": "1767344400",
+   "from": "Giulia",
+   "from_id": "user101",
+   "text": "Pizza stasera?",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Pizza stasera?"
+    }
+   ]
+  },
+  {
+   "id": 10,
+   "type": "message",
+   "date": "2026-01-02T10:05:00",
+   "date_unixtime": "1767344700",
+   "from": "Sara",
+   "from_id": "user103",
+   "text": "Io sì, pizza margherita",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Io sì, pizza margherita"
+    }
+   ]
+  },
+  {
+   "id": 11,
+   "type": "message",
+   "date": "2026-01-02T10:20:00",
+   "date_unixtime": "1767345600",
+   "from": "Marco",
+   "from_id": "user102",
+   "text": "pizza sempre 🍕",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "pizza sempre 🍕"
+    }
+   ],
+   "reply_to_message_id": 9
+  },
+  {
+   "id": 12,
+   "type": "message",
+   "date": "2026-01-02T21:00:00",
+   "date_unixtime": "1767384000",
+   "from": "Giulia",
+   "from_id": "user101",
+   "text": "Pizza perfetta, grazie ragazzi",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Pizza perfetta, grazie ragazzi"
+    }
+   ]
+  },
+  {
+   "id": 13,
+   "type": "message",
+   "date": "2026-01-03T12:00:00",
+   "date_unixtime": "1767438000",
+   "from": "Sara",
+   "from_id": "user103",
+   "text": "",
+   "text_entities": [],
+   "file": "(File not included. Change data exporting settings to download.)",
+   "media_type": "sticker",
+   "sticker_emoji": "😂"
+  },
+  {
+   "id": 14,
+   "type": "service",
+   "date": "2026-01-03T12:30:00",
+   "date_unixtime": "1767439800",
+   "actor": "Giulia",
+   "actor_id": "user101",
+   "action": "pin_message",
+   "message_id": 9,
+   "text": "",
+   "text_entities": []
+  },
+  {
+   "id": 15,
+   "type": "message",
+   "date": "2026-01-04T09:00:00",
+   "date_unixtime": "1767513600",
+   "from": "Giulia",
+   "from_id": "user101",
+   "text": "Rifacciamo la pizza presto",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Rifacciamo la pizza presto"
+    }
+   ],
+   "reactions": [
+    {
+     "type": "emoji",
+     "count": 1,
+     "emoji": "👍",
+     "recent": [
+      {
+       "from": "Marco",
+       "from_id": "user102",
+       "date": ""
+      }
+     ]
+    },
+    {
+     "type": "custom_emoji",
+     "count": 1,
+     "document_id": "x1",
+     "recent": [
+      {
+       "from": "Sara",
+       "from_id": "user103",
+       "date": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 16,
+   "type": "message",
+   "date": "2026-02-14T20:00:00",
+   "date_unixtime": "1771095600",
+   "from": "Marco",
+   "from_id": "user102",
+   "text": "",
+   "text_entities": [],
+   "file": "(File not included.)",
+   "media_type": "voice_message",
+   "mime_type": "audio/ogg",
+   "duration_seconds": 30
+  },
+  {
+   "id": 17,
+   "type": "message",
+   "date": "2026-02-14T20:02:00",
+   "date_unixtime": "1771095720",
+   "from": "Sara",
+   "from_id": "user103",
+   "text": "",
+   "text_entities": [],
+   "file": "(File not included.)",
+   "media_type": "voice_message",
+   "mime_type": "audio/ogg",
+   "duration_seconds": 15
+  },
+  {
+   "id": 18,
+   "type": "message",
+   "date": "2026-03-10T07:30:00",
+   "date_unixtime": "1773124200",
+   "from": "Giulia",
+   "from_id": "user101",
+   "text": "Buongiorno! Caffè?",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Buongiorno! Caffè?"
+    }
+   ]
+  },
+  {
+   "id": 19,
+   "type": "message",
+   "date": "2026-03-10T07:40:00",
+   "date_unixtime": "1773124800",
+   "from": null,
+   "from_id": "user999",
+   "text": "Ciao a tutti",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Ciao a tutti"
+    }
+   ]
+  },
+  {
+   "id": 20,
+   "type": "message",
+   "date": "2026-03-29T01:30:00",
+   "date_unixtime": "1774744200",
+   "from": "Sara",
+   "from_id": "user103",
+   "text": "Non riesco a dormire",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Non riesco a dormire"
+    }
+   ]
+  },
+  {
+   "id": 21,
+   "type": "message",
+   "date": "2026-03-29T03:15:00",
+   "date_unixtime": "1774746900",
+   "from": "Marco",
+   "from_id": "user102",
+   "text": "Ora legale, ho perso un'ora di sonno",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Ora legale, ho perso un'ora di sonno"
+    }
+   ]
+  },
+  {
+   "id": 22,
+   "type": "message",
+   "date": "2026-04-15T18:00:00",
+   "date_unixtime": "1776268800",
+   "from": "Giulia",
+   "from_id": "user101",
+   "text": "guardate",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "guardate"
+    }
+   ],
+   "file": "(File not included.)",
+   "media_type": "video_file",
+   "mime_type": "video/mp4"
+  },
+  {
+   "id": 23,
+   "type": "message",
+   "date": "2026-04-15T18:30:00",
+   "date_unixtime": "1776270600",
+   "from": "Marco",
+   "from_id": "user102",
+   "text": "",
+   "text_entities": [],
+   "file": "(File not included.)",
+   "media_type": "animation",
+   "mime_type": "video/mp4"
+  },
+  {
+   "id": 24,
+   "type": "message",
+   "date": "2026-05-01T12:00:00",
+   "date_unixtime": "1777629600",
+   "from": "Sara",
+   "from_id": "user103",
+   "text": "programma",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "programma"
+    }
+   ],
+   "file": "(File not included.)",
+   "mime_type": "application/pdf"
+  },
+  {
+   "id": 25,
+   "type": "message",
+   "date": "2026-05-01T12:05:00",
+   "date_unixtime": "1777629900",
+   "from": "Giulia",
+   "from_id": "user101",
+   "text": "",
+   "text_entities": [],
+   "file": "(File not included.)",
+   "media_type": "video_message",
+   "mime_type": "video/mp4"
+  },
+  {
+   "id": 26,
+   "type": "message",
+   "date": "2026-06-20T22:00:00",
+   "date_unixtime": "1781985600",
+   "from": "Marco",
+   "from_id": "user102",
+   "text": "Biglietti qui: https://example.com/concerto",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Biglietti qui: https://example.com/concerto"
+    }
+   ]
+  },
+  {
+   "id": 27,
+   "type": "message",
+   "date": "2026-06-20T22:10:00",
+   "date_unixtime": "1781986200",
+   "from": "Sara",
+   "from_id": "user103",
+   "text": "Che bello il concerto",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Che bello il concerto"
+    }
+   ],
+   "reply_to_message_id": 26,
+   "reactions": [
+    {
+     "type": "emoji",
+     "count": 2,
+     "emoji": "🔥",
+     "recent": [
+      {
+       "from": "Giulia",
+       "from_id": "user101",
+       "date": ""
+      },
+      {
+       "from": "Marco",
+       "from_id": "user102",
+       "date": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 28,
+   "type": "message",
+   "date": "2026-07-15T14:00:00",
+   "date_unixtime": "1784116800",
+   "from": "Giulia",
+   "from_id": "user101",
+   "text": "",
+   "text_entities": [],
+   "file": "(File not included.)",
+   "media_type": "audio_file",
+   "mime_type": "audio/mpeg"
+  },
+  {
+   "id": 29,
+   "type": "message",
+   "date": "2026-09-05T16:00:00",
+   "date_unixtime": "1788616800",
+   "from": "Marco",
+   "from_id": "user102",
+   "text": "Settembre, si riparte",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Settembre, si riparte"
+    }
+   ]
+  },
+  {
+   "id": 30,
+   "type": "message",
+   "date": "2026-10-25T01:30:00",
+   "date_unixtime": "1792884600",
+   "from": "Sara",
+   "from_id": "user103",
+   "text": "Stanotte si dorme un'ora in più",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Stanotte si dorme un'ora in più"
+    }
+   ]
+  },
+  {
+   "id": 31,
+   "type": "message",
+   "date": "2026-10-25T04:15:00",
+   "date_unixtime": "1792898100",
+   "from": "Giulia",
+   "from_id": "user101",
+   "text": "Ancora sveglia, maledetto cambio d'ora",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Ancora sveglia, maledetto cambio d'ora"
+    }
+   ]
+  },
+  {
+   "id": 32,
+   "type": "message",
+   "date": "2026-11-11T19:00:00",
+   "date_unixtime": "1794420000",
+   "from": "Marco",
+   "from_id": "user102",
+   "text": "Cena sabato?",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Cena sabato?"
+    }
+   ]
+  },
+  {
+   "id": 33,
+   "type": "message",
+   "date": "2026-11-11T19:30:00",
+   "date_unixtime": "1794421800",
+   "from": "Giulia",
+   "from_id": "user101",
+   "text": "Sì! 😂😂",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Sì! 😂😂"
+    }
+   ],
+   "reply_to_message_id": 32
+  },
+  {
+   "id": 34,
+   "type": "message",
+   "date": "2026-11-11T19:31:00",
+   "date_unixtime": "1794421860",
+   "from": "Sara",
+   "from_id": "user103",
+   "text": "Ci sono 😂",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Ci sono 😂"
+    }
+   ],
+   "reactions": [
+    {
+     "type": "emoji",
+     "count": 1,
+     "emoji": "❤️",
+     "recent": [
+      {
+       "from": "Marco",
+       "from_id": "user102",
+       "date": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 35,
+   "type": "message",
+   "date": "2026-12-24T23:50:00",
+   "date_unixtime": "1798152600",
+   "from": "Giulia",
+   "from_id": "user101",
+   "text": "Buon Natale ❤️",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Buon Natale ❤️"
+    }
+   ]
+  },
+  {
+   "id": 36,
+   "type": "message",
+   "date": "2026-12-31T23:59:00",
+   "date_unixtime": "1798757940",
+   "from": "Marco",
+   "from_id": "user102",
+   "text": "Ultimo messaggio dell'anno",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Ultimo messaggio dell'anno"
+    }
+   ]
+  },
+  {
+   "id": 37,
+   "type": "message",
+   "date": "2027-01-01T00:01:00",
+   "date_unixtime": "1798758060",
+   "from": "Sara",
+   "from_id": "user103",
+   "text": "Buon 2027!",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Buon 2027!"
+    }
+   ]
+  },
+  {
+   "id": 38,
+   "type": "message",
+   "date": "2027-01-01T00:10:00",
+   "date_unixtime": "1798758600",
+   "from": "Giulia",
+   "from_id": "user101",
+   "text": "Auguri!",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Auguri!"
+    }
+   ]
+  }
+ ]
+}
