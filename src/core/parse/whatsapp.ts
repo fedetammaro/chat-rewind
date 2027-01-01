@@ -10,7 +10,7 @@ const MESSAGE = /^\[(\d{1,2}):(\d{2}) (AM|PM)\] \*\*(.+?):\*\*(?: (.*))?$/;
 const QUOTE = /^> _(.+?): .*_$/;
 const PLACEHOLDER = /^\[([A-ZÀ-Ý][\p{L} ]*)\](?:[ \n](.*))?$/su;
 
-const DELETED = new Set([
+export const DELETED: ReadonlySet<string> = new Set([
   'Questo messaggio è stato eliminato',
   'Hai eliminato questo messaggio',
   'This message was deleted',

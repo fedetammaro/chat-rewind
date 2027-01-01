@@ -2,6 +2,7 @@ import { ParseError } from '../../core/model.ts';
 import type { App, ChatExport, ChatKind } from '../../core/model.ts';
 import { parseTelegram } from '../../core/parse/telegram.ts';
 import { parseWhatsApp } from '../../core/parse/whatsapp.ts';
+import { parseWhatsAppTxt } from '../../core/parse/whatsapp-txt.ts';
 import type { YearStats } from '../../core/stats/types.ts';
 import type { Names } from './names.ts';
 import { buildYear, coverage, yearsIn } from './years.ts';
@@ -19,15 +20,17 @@ export type WorkerResponse =
       op: 'parse';
       participants: string[];
       years: number[];
+      ambiguousDates: boolean;
       coverage: Record<number, { first: string; last: string; guess: boolean }>;
     }
   | { ok: true; op: 'build'; built: BuiltYear }
   | { ok: false; error: WorkerError; detail: string };
 
-// The admin parses WhatsApp with the literal owner name 'Tu' and maps it in the rename step.
+// WhatsApp Web exports Markdown, which starts with a title; the phone app exports plain text.
+// The admin parses the former with the literal owner name 'Tu' and maps it in the rename step.
 const parsers: Record<App, (text: string) => ChatExport> = {
   telegram: parseTelegram,
-  whatsapp: (t) => parseWhatsApp(t, 'Tu'),
+  whatsapp: (t) => (/^\s*# /.test(t) ? parseWhatsApp(t, 'Tu') : parseWhatsAppTxt(t)),
 };
 
 const fail = (error: WorkerError, e: unknown): WorkerResponse => ({
@@ -56,7 +59,7 @@ export function createWorkerCore(): (req: WorkerRequest) => WorkerResponse {
       }
       const years = yearsIn(chat);
       const cov = Object.fromEntries(years.map((y) => [y, coverage(chat!, y)]));
-      return { ok: true, op: 'parse', participants: chat.participants, years, coverage: cov };
+      return { ok: true, op: 'parse', participants: chat.participants, years, ambiguousDates: chat.ambiguousDates === true, coverage: cov };
     }
     if (!chat) return fail('no_export', 'no export parsed yet');
     try {
