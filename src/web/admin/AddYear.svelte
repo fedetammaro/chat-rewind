@@ -141,18 +141,18 @@
 {#if done}<p role="status">{done}</p>{/if}
 
 <div class="card step">
-  <label for="ay-file">File</label>
+  <label for="ay-file">{ADMIN.file}</label>
   <input id="ay-file" type="file" accept=".md,.json,.txt" disabled={busy} onchange={(e) => void pick(e)} />
 </div>
 
 {#if parsed}
   <div class="card step">
-    <label for="ay-year">Anno</label>
+    <label for="ay-year">{ADMIN.year}</label>
     <select id="ay-year" bind:value={year} onchange={pickYear} disabled={busy}>
       {#each parsed.years as y (y)}<option value={y}>{y}</option>{/each}
     </select>
-    {#if cov}<p>Dal {cov.first} al {cov.last}</p>{/if}
-    <label><input type="checkbox" bind:checked={fullYear} disabled={busy} /> Anno completo</label>
+    {#if cov}<p>{ADMIN.fromTo(cov.first, cov.last)}</p>{/if}
+    <label><input type="checkbox" bind:checked={fullYear} disabled={busy} /> {ADMIN.fullYear}</label>
   </div>
 
   <div class="card step">
@@ -165,10 +165,10 @@
   </div>
 
   <div class="card step actions">
-    <button type="button" disabled={busy || blank} onclick={() => void showPreview()}>Anteprima</button>
-    <button type="button" class="primary" disabled={busy || blank} onclick={() => void upload()}>Carica {year}</button>
+    <button type="button" disabled={busy || blank} onclick={() => void showPreview()}>{ADMIN.preview}</button>
+    <button type="button" class="primary" disabled={busy || blank} onclick={() => void upload()}>{ADMIN.upload(year)}</button>
   </div>
 {/if}
 
 {#if preview}<Preview stats={preview} loadMusic={previewMusic(api, chat, preview.year)} onClose={() => { preview = null; }} />{/if}
-<p><a href={back} onclick={(e) => { e.preventDefault(); onNavigate(back); }}>← Torna alla chat</a></p>
+<p><a href={back} onclick={(e) => { e.preventDefault(); onNavigate(back); }}>{ADMIN.backToChat}</a></p>

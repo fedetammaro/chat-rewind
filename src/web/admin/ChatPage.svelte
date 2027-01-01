@@ -123,14 +123,14 @@
   <h2>{ADMIN.unreadable}</h2>
   <p>{ADMIN.repair}</p>
   <form class="card" onsubmit={(e) => { e.preventDefault(); void changing(newPassword, { v: 1, title: title.trim(), app, kind, password: newPassword, names: {} }); }}>
-    <label for="rp-title">Titolo</label>
+    <label for="rp-title">{ADMIN.chatTitle}</label>
     <input id="rp-title" type="text" autocomplete="off" bind:value={title} />
-    <label for="rp-app">App</label>
+    <label for="rp-app">{ADMIN.app}</label>
     <select id="rp-app" bind:value={app}>{#each Object.entries(APP_LABEL) as [v, label] (v)}<option value={v}>{label}</option>{/each}</select>
-    <label for="rp-kind">Tipo</label>
+    <label for="rp-kind">{ADMIN.kind}</label>
     <select id="rp-kind" bind:value={kind}>{#each Object.entries(KIND_OPTION) as [v, label] (v)}<option value={v}>{label}</option>{/each}</select>
-    <PasswordField id="rp-pw" label="Password" bind:value={newPassword} />
-    <button type="submit" disabled={busy || title.trim() === '' || normalizePassword(newPassword) === ''}>Ripara</button>
+    <PasswordField id="rp-pw" label={ADMIN.sectionPassword} bind:value={newPassword} />
+    <button type="submit" disabled={busy || title.trim() === '' || normalizePassword(newPassword) === ''}>{ADMIN.repairChat}</button>
   </form>
 {:else}
   {@const meta = chat.meta}
@@ -141,34 +141,34 @@
   <div class="card chat-card">
     <section>
       <h3>{ADMIN.sectionLink}</h3>
-      <p class="row">Link: <code data-testid="link">{link}</code> <button type="button" onclick={() => copy(link)}>Copia</button></p>
+      <p class="row">{ADMIN.link}: <code data-testid="link">{link}</code> <button type="button" onclick={() => copy(link)}>{ADMIN.copy}</button></p>
     </section>
     <section>
       <h3>{ADMIN.sectionPassword}</h3>
-      {#if desync === false}<p class="row">Password: <code data-testid="password">{meta.password}</code> <button type="button" onclick={() => copy(meta.password)}>Copia</button></p>{:else if desync === null && !checkFailed}<p class="note">{ADMIN.passwordChecking}</p>{/if}
+      {#if desync === false}<p class="row">{ADMIN.sectionPassword}: <code data-testid="password">{meta.password}</code> <button type="button" onclick={() => copy(meta.password)}>{ADMIN.copy}</button></p>{:else if desync === null && !checkFailed}<p class="note">{ADMIN.passwordChecking}</p>{/if}
       {#if copyError}<p role="alert">{ADMIN.copyFailed}</p>{/if}
       <p class="note">{ADMIN.channelAdvice}</p>
     </section>
     <section class="grid2">
       <form onsubmit={(e) => { e.preventDefault(); void act(() => retitle(api, chat, title.trim()), onUpdate); }}>
-        <label for="cp-title">Titolo</label>
+        <label for="cp-title">{ADMIN.chatTitle}</label>
         <div class="row">
           <input id="cp-title" type="text" autocomplete="off" bind:value={title} />
-          <button type="submit" disabled={busy || title.trim() === ''}>Salva titolo</button>
+          <button type="submit" disabled={busy || title.trim() === ''}>{ADMIN.saveTitle}</button>
         </div>
       </form>
       <div>
         {#if desync}<p role="alert">{ADMIN.passwordDesync}</p>{/if}
         {#if checkFailed}<p role="alert">{ADMIN.passwordCheckFailed}</p>{/if}
         <form onsubmit={(e) => { e.preventDefault(); void changing(newPassword, meta); }}>
-          <PasswordField id="cp-pw" label="Nuova password" bind:value={newPassword} />
-          <button type="submit" class="primary" disabled={busy || normalizePassword(newPassword) === ''}>Cambia password</button>
+          <PasswordField id="cp-pw" label={ADMIN.newPassword} bind:value={newPassword} />
+          <button type="submit" class="primary" disabled={busy || normalizePassword(newPassword) === ''}>{ADMIN.changePassword}</button>
         </form>
       </div>
     </section>
     <section>
-      <h3>Anni</h3>
-      <ul>{#each chat.summary.years as { year: y, music } (y)}<li>{y} <button type="button" disabled={busy} onclick={() => void act(() => loadYear(api, chat, y), (s) => { preview = s; })}>Anteprima</button> <button type="button" disabled={busy} aria-label={`${ADMIN.finalMessage} ${y}`} onclick={() => void editMessage(y)}>{ADMIN.finalMessage}</button>
+      <h3>{ADMIN.years}</h3>
+      <ul>{#each chat.summary.years as { year: y, music } (y)}<li>{y} <button type="button" disabled={busy} onclick={() => void act(() => loadYear(api, chat, y), (s) => { preview = s; })}>{ADMIN.preview}</button> <button type="button" disabled={busy} aria-label={`${ADMIN.finalMessage} ${y}`} onclick={() => void editMessage(y)}>{ADMIN.finalMessage}</button>
         <MusicField year={y} present={music === true} {busy} note={musicNote?.year === y ? musicNote : null} onPick={(file) => void pickMusic(y, file)} onRemove={() => void dropMusic(y)} />
       </li>{/each}</ul>
       {#if editing}
@@ -176,17 +176,17 @@
         {#key year}<MessageEditor {year} message={editing.message} {busy} onSave={(text) => void saveMessage(year, text)} onEdit={() => { messageStatus = ''; }} />{/key}
         {#if messageStatus}<p role="status">{messageStatus}</p>{/if}
       {/if}
-      <a class="button primary" href={path} onclick={(e) => { e.preventDefault(); onNavigate(path); }}>+ Aggiungi anno</a>
+      <a class="button primary" href={path} onclick={(e) => { e.preventDefault(); onNavigate(path); }}>{ADMIN.addYear}</a>
     </section>
     <section>
       <h3>{ADMIN.sectionAccess}</h3>
       <p class="row">
         <button type="button" class="danger" disabled={busy || revoked} onclick={() => {
-          if (confirm('Revocare il link?')) void act(() => revoke(api, chat), () => onUpdate({ ...chat, summary: { ...chat.summary, revokedAt: Date.now() } }));
-        }}>Revoca</button>
+          if (confirm(ADMIN.revokeConfirm)) void act(() => revoke(api, chat), () => onUpdate({ ...chat, summary: { ...chat.summary, revokedAt: Date.now() } }));
+        }}>{ADMIN.revoke}</button>
         <button type="button" disabled={busy} onclick={() => {
           if (confirm(ADMIN.reissueNote)) void act(() => reissue(api, chat), (slug) => onUpdate({ ...chat, summary: { ...chat.summary, slug, revokedAt: null } }));
-        }}>Nuovo link</button>
+        }}>{ADMIN.newLink}</button>
       </p>
       <p class="note">{ADMIN.reissueNote}</p>
     </section>
@@ -198,5 +198,5 @@
 {#if retry}
   <p role="alert">{ADMIN.metaRetry}</p>
   <code data-testid="retry-password">{retry.meta.password}</code>
-  <button type="button" disabled={busy} onclick={() => void retryMeta()}>Riprova</button>
+  <button type="button" disabled={busy} onclick={() => void retryMeta()}>{ADMIN.retry}</button>
 {/if}

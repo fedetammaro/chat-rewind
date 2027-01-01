@@ -10,7 +10,7 @@
 
 <form onsubmit={(e) => { e.preventDefault(); onSubmit(); }}>
   <h1>Chat Rewind</h1>
-  <label for="pw">Password</label>
+  <label for="pw">{MESSAGES.password}</label>
   <input id="pw" type="password" autocomplete="off" bind:value={password} bind:this={input} />
   <button type="submit">{MESSAGES.open}</button>
   {#if failed}<p role="alert">{MESSAGES.invalid}</p>{:else if note}<p role="alert">{note}</p>{/if}

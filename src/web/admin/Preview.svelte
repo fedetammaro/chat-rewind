@@ -1,5 +1,6 @@
 <script lang="ts">
   import { romeParts } from '../../core/time.ts';
+  import { ADMIN } from './copy.ts';
   import type { YearStats } from '../../core/stats/types.ts';
   import Music from '../viewer/Music.svelte';
   import Recap from '../viewer/Recap.svelte';
@@ -22,7 +23,7 @@
   </div>
   <!-- Outside the frame, which would scroll the fixed button away. -->
   {#if loadMusic}<Music load={loadMusic} />{/if}
-  <button type="button" class="close" onclick={onClose}>Chiudi</button>
+  <button type="button" class="close" onclick={onClose}>{ADMIN.close}</button>
 </div>
 
 <style>
