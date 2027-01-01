@@ -63,14 +63,14 @@ On the chat page you can also add a closing message and background music (MP3 or
 
 **Telegram:** in Telegram Desktop, open the chat, choose *Export chat history* and set the format to *Machine-readable JSON*. Use the `result.json` file. HTML exports are rejected.
 
-**WhatsApp, from the phone:** use the `.txt` file.
+**WhatsApp, from the phone:** use the `.zip` or `.txt` file you get.
 
 - **Android:** open the chat, tap the three dots, then *More* and *Export chat* (`Altro`, `Esporta chat`).
 - **iPhone:** open the chat, tap its name at the top, then *Export chat* (`Esporta chat`).
 
-If you get a `.zip`, open it and use the `.txt` inside (`_chat.txt` on iPhone). WhatsApp can be in Italian or English. Good to know:
+You don't need to open the `.zip`: only the chat inside is read, and photos and videos are ignored. WhatsApp can be in Italian or English. Good to know:
 
-- On Android, an export without media doesn't say which messages were photos or voice messages: they are all counted as "Other". Export with media to tell them apart. You still load only the `.txt`.
+- On Android, an export without media doesn't say which messages were photos or voice messages: they are all counted as "Other". Export with media to tell them apart.
 - The file has no replies or reactions, so the slides about them don't appear.
 - The Android format in Italian was checked on a real export. iPhone and English follow [public documentation](https://github.com/Amberword/whatsapp-export-format): if something looks wrong, please [open an issue](https://github.com/fedetammaro/chat-rewind/issues), without posting real chats.
 

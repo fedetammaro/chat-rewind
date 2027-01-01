@@ -16,6 +16,7 @@
   import { defaultYear } from './years.ts';
   import type { BuiltYear } from './years.ts';
   import type { WorkerRequest, WorkerResponse } from './worker-core.ts';
+  import { readExport, ZipError } from './zip.ts';
 
   type Run = <T>(op: () => Promise<Result<T, OpsError>>) => Promise<Result<T, OpsError> | null>;
   type Parsed = Extract<WorkerResponse, { op: 'parse' }>;
@@ -67,7 +68,13 @@
     busy = true;
     parsed = null; built = null; error = ''; done = '';
     try {
-      const text = await file.text();
+      let text: string;
+      try {
+        text = await readExport(file);
+      } catch (err) {
+        error = err instanceof ZipError ? ADMIN.zipUnreadable : ADMIN.workerFailed; // otherwise e.g. the file was moved meanwhile
+        return;
+      }
       const r = await send({ op: 'parse', app: meta.app, text });
       if (!r) return;
       if (!r.ok) { error = describe(r); return; }
@@ -142,7 +149,7 @@
 
 <div class="card step">
   <label for="ay-file">{ADMIN.file}</label>
-  <input id="ay-file" type="file" accept=".md,.json,.txt" disabled={busy} onchange={(e) => void pick(e)} />
+  <input id="ay-file" type="file" accept=".md,.json,.txt,.zip" disabled={busy} onchange={(e) => void pick(e)} />
 </div>
 
 {#if parsed}

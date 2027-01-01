@@ -105,6 +105,19 @@ test('uploads a .txt from the phone app', async ({ page }) => {
   await expect(p.getByText('Più risposte ricevute')).toHaveCount(0); // the file has no replies
 });
 
+test('uploads the .zip from the phone app, and explains one without a chat', async ({ page }) => {
+  await createChat(page, 'Chiara zippata', 'whatsapp', 'private');
+  await page.getByRole('link', { name: '+ Aggiungi anno' }).click();
+  const empty = Buffer.concat([Buffer.from('PK\x05\x06'), Buffer.alloc(18)]);
+  await page.getByLabel('File').setInputFiles({ name: 'vuoto.zip', mimeType: 'application/zip', buffer: empty });
+  await expect(page.getByRole('alert')).toContainText('Non trovo la chat in questo .zip');
+  await page.getByLabel('File').setInputFiles('tests/fixtures/whatsapp-android.zip');
+  await expect(page.getByRole('alert')).toHaveCount(0);
+  await expect(page.getByLabel('Chiara', { exact: true })).toBeVisible();
+  await page.getByRole('button', { name: 'Carica 2026' }).click();
+  await expect(page.getByText('2026 caricato.')).toBeVisible();
+});
+
 test('dates that could be read both ways are pointed out', async ({ page }) => {
   await createChat(page, 'Date dubbie', 'whatsapp', 'private');
   await page.getByRole('link', { name: '+ Aggiungi anno' }).click();
