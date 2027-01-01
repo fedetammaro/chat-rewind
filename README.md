@@ -12,7 +12,7 @@ More in [docs/screenshots](docs/screenshots). The chats shown are made up.
 
 **Good to know before you start**
 
-- The interface is in **Italian only**. This guide translates the labels you need.
+- The interface is in **Italian or English**: you choose when you install it, and it applies to the admin and to every recap. Italian is the default, and the one in the screenshots.
 - Times and days always use the Europe/Rome time zone.
 - There is one admin (you). Friends only need the link and the password, no account.
 
@@ -39,6 +39,9 @@ docker compose build
 # Choose the admin password: type it (it stays hidden) and press Enter
 read -rs PW && printf "ADMIN_PASSWORD_HASH='%s'\n" "$(printf '%s' "$PW" | docker run --rm -i chat-rewind node scripts/hash-admin-password.ts)" > .env; unset PW
 
+# Choose the language: en (English) or it (Italian, the default)
+echo 'APP_LANGUAGE=en' >> .env
+
 mkdir -p data && sudo chown 1000:1000 data
 docker compose up -d
 ```
@@ -47,18 +50,20 @@ Open <http://localhost:3000/admin>. To share recaps with friends the app needs a
 
 ## Create your first recap
 
-1. **Log in** with the admin password (`Accedi`), then choose a **passphrase** and type it twice (`Sblocca`). Write it down somewhere safe: it cannot be recovered.
-2. **Create the chat** with `+ Nuova`: title, app, and `Privata` (one-to-one) or `Gruppo` (group). Keep the generated password, then press `Crea`.
-3. **Add a year**: choose the export file, pick the year, check the names, look at the preview (`Anteprima`), then press `Carica`.
+The Italian labels are in brackets.
+
+1. **Log in** with the admin password, then choose a **passphrase** and type it twice. Write it down somewhere safe: it cannot be recovered.
+2. **Create the chat** with `+ New` (`+ Nuova`): title, app, and `One-to-one` (`Privata`) or `Group` (`Gruppo`). Keep the generated password, then press `Create` (`Crea`).
+3. **Add a year** with `+ Add year` (`+ Aggiungi anno`): choose the export file, pick the year, check the names, look at the `Preview` (`Anteprima`), then press `Upload` (`Carica`).
 4. **Send the link and the password** to your friends, ideally over two different channels.
 
-On the chat page you can also add a closing message (`Messaggio finale`) and background music (`Musica`, MP3 or M4A up to 10 MB), or revoke the link.
+On the chat page you can also add a closing message and background music (MP3 or M4A up to 10 MB), or revoke the link.
 
 ### Getting the export file
 
 **Telegram:** in Telegram Desktop, open the chat, choose *Export chat history* and set the format to *Machine-readable JSON*. Use the `result.json` file. HTML exports are rejected.
 
-**WhatsApp:** in WhatsApp Web, open the chat, click the three dots at the top and choose *Export chat* (`Esporta chat`). Use the `.md` file you get. The `.txt` file exported by the phone app does **not** work. The file must look like this, with English dates, 12-hour times and `Tu` ("you") for your own messages:
+**WhatsApp:** in WhatsApp Web, open the chat, click the three dots at the top and choose *Export chat* (`Esporta chat`). Use the `.md` file you get. The `.txt` file exported by the phone app does **not** work. The file must come from WhatsApp in Italian, whatever language you chose for Chat Rewind, and look like this, with English dates, 12-hour times and `Tu` ("you") for your own messages:
 
 ```markdown
 # Esportazione chat WhatsApp: Anna
@@ -81,24 +86,24 @@ Group chats with at least 3 people end with a leaderboard of fun titles. Private
 
 Titles are handed out in the order below. Each one goes to the best-scoring person who doesn't have a title yet, so everyone gets at most one. A small group simply gets fewer titles.
 
-| # | Title | Goes to |
-|---|---|---|
-| 1 | Il chiacchierone | The most messages in the year |
-| 2 | Il fantasma | The fewest messages |
-| 3 | Il romanziere | The longest messages on average (messages with text only) |
-| 4 | Il nottambulo | The most messages between 00:00 and 04:59 |
-| 5 | Il rompighiaccio | The most conversations started (a conversation starts after 6 hours of silence) |
-| 6 | Il fulmine | The fastest median reply (a reply answers someone else within 12 hours) |
-| 7 | Il fotografo | The most photos |
-| 8 | Il doppiatore | The most voice messages |
-| 9 | Il re degli sticker | The most stickers |
-| 10 | Il mattiniero | The most messages between 05:00 and 08:59 |
+| # | English | Italian | Goes to |
+|---|---|---|---|
+| 1 | The chatterbox | Il chiacchierone | The most messages in the year |
+| 2 | The ghost | Il fantasma | The fewest messages |
+| 3 | The novelist | Il romanziere | The longest messages on average (messages with text only) |
+| 4 | The night owl | Il nottambulo | The most messages between 00:00 and 04:59 |
+| 5 | The icebreaker | Il rompighiaccio | The most conversations started (a conversation starts after 6 hours of silence) |
+| 6 | The speedster | Il fulmine | The fastest median reply (a reply answers someone else within 12 hours) |
+| 7 | The photographer | Il fotografo | The most photos |
+| 8 | The voice actor | Il doppiatore | The most voice messages |
+| 9 | The sticker champion | Il re degli sticker | The most stickers |
+| 10 | The early bird | Il mattiniero | The most messages between 05:00 and 08:59 |
 
-- Titles 4 to 10 need at least one matching message or reply: nobody becomes "Il fotografo" with zero photos.
+- Titles 4 to 10 need at least one matching message or reply: nobody becomes "The photographer" with zero photos.
 - A tie goes to the name that comes first alphabetically.
 - Times are Italian time (Europe/Rome).
 
-The rules live in [`src/core/stats/titles.ts`](src/core/stats/titles.ts), and the Italian names in [`src/web/lib/copy.ts`](src/web/lib/copy.ts).
+The rules live in [`src/core/stats/titles.ts`](src/core/stats/titles.ts), and their names in [`src/web/lib/copy.ts`](src/web/lib/copy.ts).
 
 ## Development
 
@@ -114,6 +119,6 @@ The code is split into `src/core` (parsing, statistics, encryption), `src/server
 
 ## License
 
-[MIT](LICENSE). The Italian word list in [`src/core/crypto/wordlist.ts`](src/core/crypto/wordlist.ts) is © 2024 victordargallo, from [diceware](https://github.com/ulif/diceware), under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), with the changes listed in that file.
+[MIT](LICENSE). The Italian word list in [`src/core/crypto/wordlist.ts`](src/core/crypto/wordlist.ts) is © 2024 victordargallo, from [diceware](https://github.com/ulif/diceware), under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), with the changes listed in that file. The English word list in [`src/core/crypto/wordlist-en.ts`](src/core/crypto/wordlist-en.ts) is the large word list © 2016 [Electronic Frontier Foundation](https://www.eff.org/dice), under [CC BY 3.0 US](https://creativecommons.org/licenses/by/3.0/us/), with the changes listed in that file.
 
 Chat Rewind is not affiliated with Telegram or WhatsApp.

@@ -21,9 +21,11 @@ docker compose build
 
 Run every later command from this folder. The image builds the web app too, so you don't need Node.js on the machine.
 
-## 2. Choose the admin password
+## 2. Choose the admin password and the language
 
-This asks for a password without showing it, and saves only its hash in `.env`. It replaces an existing `.env`.
+### Admin password
+
+This asks for a password without showing it, and saves only its hash in `.env`. It replaces an existing `.env`, so add any other setting after running it.
 
 ```sh
 read -rs PW && printf "ADMIN_PASSWORD_HASH='%s'\n" "$(printf '%s' "$PW" | docker run --rm -i chat-rewind node scripts/hash-admin-password.ts)" > .env; unset PW
@@ -36,6 +38,27 @@ ADMIN_PASSWORD_HASH='scrypt$32768$8$1$...$...'
 ```
 
 Never commit or share this file.
+
+### Language
+
+The admin and every recap are in Italian unless you choose English:
+
+```sh
+echo 'APP_LANGUAGE=en' >> .env
+```
+
+| `APP_LANGUAGE` | Interface |
+|---|---|
+| `it`, empty or missing | Italian |
+| `en` | English, with British dates and numbers (14 Mar, 18:30, 1,234) |
+
+With any other value the server does not start, and `docker compose logs` says why.
+
+To change it later, edit that line in `.env` and run `docker compose up -d`. No rebuild is needed, but `docker compose restart` is not enough: it does not read `.env` again. Existing recaps switch language too, and their links and passwords keep working. New chat passwords are made of words in the chosen language.
+
+The setting changes neither the time zone, which is always Europe/Rome, nor the exports you can load: see the [README](../README.md#getting-the-export-file).
+
+### Port
 
 If port 3000 is already in use, add `HOST_PORT=3100` (or any free port) to `.env`. Every later `3000` in this guide becomes that port.
 
@@ -81,6 +104,8 @@ Make a backup first (section 5), then:
 git pull --ff-only
 docker compose up -d --build
 ```
+
+Installations from before the language setting stay in Italian: add `APP_LANGUAGE=en` to `.env` to switch.
 
 ## 5. Backups
 

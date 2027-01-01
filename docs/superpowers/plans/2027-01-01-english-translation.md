@@ -34,9 +34,9 @@
 
 **Interfaces:** produces `LANGUAGES`, `type Lang = 'it' | 'en'`, `isLang(v: unknown): v is Lang`; `Config.lang`, `Deps.lang: Lang`.
 
-- [ ] Failing tests: default and `''` give `it`; `en` gives `en`; `EN`, `english`, `fr` throw `/APP_LANGUAGE/`; both pages (from the real source HTML) contain `<html lang="en">` when `lang: 'en'`; `main.ts` exits non-zero naming `APP_LANGUAGE`
-- [ ] Implement: the page routes read the HTML and replace the `lang` value of `<html>`; a missing file stays a 404
-- [ ] `npx vitest run tests/server tests/deploy/dockerfile.test.ts` passes; commit
+- [x] Failing tests: default and `''` give `it`; `en` gives `en`; `EN`, `english`, `fr` throw `/APP_LANGUAGE/`; both pages (from the real source HTML) contain `<html lang="en">` when `lang: 'en'`; `main.ts` exits non-zero naming `APP_LANGUAGE`
+- [x] Implement: the page routes read the HTML and replace the `lang` value of `<html>`; a missing file stays a 404
+- [x] `npx vitest run tests/server tests/deploy/dockerfile.test.ts` passes; commit
 
 ### Task 2: English passwords and stopwords
 
@@ -44,9 +44,9 @@
 
 **Interfaces:** produces `generatePassphrase(lang: Lang = 'it'): string`, `passphraseWords(lang: Lang): number`.
 
-- [ ] Failing tests, for each list: unique, `/^[a-z]{4,9}$/`, no offensive words, at least 50 bits with the smallest word count of 4 or more; English passwords use English words only; "yeah gonna wanna" gives no top words
-- [ ] Implement; the list header gives source, license and changes, as in `wordlist.ts`
-- [ ] The viewer bundle contains neither list; commit
+- [x] Failing tests, for each list: unique, `/^[a-z]{4,9}$/`, no offensive words, at least 50 bits with the smallest word count of 4 or more; English passwords use English words only; "yeah gonna wanna" gives no top words
+- [x] Implement; the list header gives source, license and changes, as in `wordlist.ts`
+- [x] The viewer bundle contains neither list; commit
 
 ### Task 3: Viewer, slides and formats
 
@@ -54,15 +54,15 @@
 
 **Interfaces:** produces `lang: Lang` (from `document.documentElement.lang`, else `it`), `LOCALE: 'it-IT' | 'en-GB'`, `byLang<T>(all: Record<Lang, T>): T`; `SLIDES_TEXT`, whose headings with a highlighted value are `[before, after]` pairs.
 
-- [ ] Failing tests: English formats (Global Constraints), "A, B and C", "1 message in 2025", media labels
-- [ ] Implement with the English dictionary typed as the Italian one; commit
+- [x] Failing tests: English formats (Global Constraints), "A, B and C", "1 message in 2025", media labels
+- [x] Implement with the English dictionary typed as the Italian one; commit
 
 ### Task 4: Admin
 
 **Files:** modify `src/web/admin/copy.ts`, `src/web/admin/*.svelte`; test `tests/web/copy.test.ts`
 
-- [ ] Failing test: parse every `.svelte` file with `svelte/compiler`; no literal text or `aria-label` other than names and words equal in both languages
-- [ ] Implement; `npm run typecheck && npm run lint` passes; commit
+- [x] Failing test: parse every `.svelte` file with `svelte/compiler`; no literal text or `aria-label` other than names and words equal in both languages
+- [x] Implement; `npm run typecheck && npm run lint` passes; commit
 
 ### Task 5: Browser tests in English
 
@@ -70,11 +70,11 @@
 
 **Interfaces:** `State.englishURL`: a second server with `APP_LANGUAGE=en` on a copy of the database seeded in Italian.
 
-- [ ] Every slide and the recap show no Italian dictionary text; wrong password and admin flow (login, new chat, add year, chat page) in English
-- [ ] Full browser suite passes; commit
+- [x] Every slide and the recap show no Italian dictionary text; wrong password and admin flow (login, new chat, add year, chat page) in English
+- [x] Full browser suite passes; commit
 
 ### Task 6: Documentation
 
 **Files:** modify `README.md`, `docs/deploy.md`
 
-- [ ] How to choose and change the language (`docker compose up -d`, since `restart` doesn't reread `.env`), English labels, fun titles in both languages, EFF credit; commit
+- [x] How to choose and change the language (`docker compose up -d`, since `restart` doesn't reread `.env`), English labels, fun titles in both languages, EFF credit; commit
