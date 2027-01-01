@@ -151,6 +151,7 @@
     <select id="ay-year" bind:value={year} onchange={pickYear} disabled={busy}>
       {#each parsed.years as y (y)}<option value={y}>{y}</option>{/each}
     </select>
+    {#if parsed.ambiguousDates}<p role="alert">{ADMIN.ambiguousDates}</p>{/if}
     {#if cov}<p>{ADMIN.fromTo(cov.first, cov.last)}</p>{/if}
     <label><input type="checkbox" bind:checked={fullYear} disabled={busy} /> {ADMIN.fullYear}</label>
   </div>

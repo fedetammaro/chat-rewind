@@ -12,6 +12,23 @@ describe('worker core', () => {
     if (r.ok && r.op === 'parse') expect(r.participants).toEqual(expect.arrayContaining(['Tu', 'Chiara']));
   });
 
+  it('reads the .txt from the phone app, and builds a year from it', () => {
+    const core = createWorkerCore();
+    expect(core({ op: 'parse', app: 'whatsapp', text: fx('whatsapp-android.txt') })).toMatchObject({
+      ok: true, op: 'parse', years: [2026, 2025], participants: ['Chiara', 'Federico'], ambiguousDates: false,
+    });
+    const r = core({ op: 'build', year: 2026, kind: 'private', fullYear: true, names: {}, title: 'Chiara' });
+    expect(r).toMatchObject({ ok: true, built: { stats: { title: 'Chiara', totals: { messages: 4 }, media: { other: 1, voiceSeconds: null }, reactions: null } } });
+  });
+
+  it('says when the order of day and month is a guess', () => {
+    expect(createWorkerCore()({ op: 'parse', app: 'whatsapp', text: '03/04/26, 10:00 - Anna: ciao' })).toMatchObject({ ok: true, ambiguousDates: true });
+  });
+
+  it('recognises a phone export loaded into a Telegram chat', () => {
+    expect(createWorkerCore()({ op: 'parse', app: 'telegram', text: fx('whatsapp-android.txt') })).toMatchObject({ ok: false, error: 'wrong_app' });
+  });
+
   it('flags the wrong app when the other parser accepts the text', () => {
     expect(createWorkerCore()({ op: 'parse', app: 'whatsapp', text: fx('telegram-group.json') })).toMatchObject({
       ok: false,

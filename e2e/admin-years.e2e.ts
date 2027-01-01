@@ -91,6 +91,28 @@ test('merging two group members warns', async ({ page }) => {
   await expect(page.getByText('Diventeranno una sola persona: Giulia, Sara.')).toBeVisible();
 });
 
+test('uploads a .txt from the phone app', async ({ page }) => {
+  const { link, password } = await createChat(page, 'Chiara dal telefono', 'whatsapp', 'private');
+  await openAdd(page, 'tests/fixtures/whatsapp-android.txt', 2026);
+  await expect(page.getByText('Dal 2026-01-01 al 2026-03-14')).toBeVisible();
+  await expect(page.getByRole('alert')).toHaveCount(0);
+  await page.getByRole('button', { name: 'Carica 2026' }).click();
+  await expect(page.getByText('2026 caricato.')).toBeVisible();
+
+  const p = await friend(page, link, password);
+  await playTo(p, 'Il vostro 2026 ✨');
+  await expect(p.locator('section.tile', { hasText: 'Messaggi' }).first().locator('strong')).toHaveText('4');
+  await expect(p.getByText('Più risposte ricevute')).toHaveCount(0); // the file has no replies
+});
+
+test('dates that could be read both ways are pointed out', async ({ page }) => {
+  await createChat(page, 'Date dubbie', 'whatsapp', 'private');
+  await page.getByRole('link', { name: '+ Aggiungi anno' }).click();
+  await page.getByLabel('File').setInputFiles({ name: 'chat.txt', mimeType: 'text/plain', buffer: Buffer.from('03/04/26, 10:00 - Anna: ciao') });
+  await expect(page.getByRole('alert')).toContainText('le ho lette come giorno/mese');
+  await expect(page.getByText('Dal 2026-04-03 al 2026-04-03')).toBeVisible();
+});
+
 test('the wrong export is refused', async ({ page }) => {
   const puts: string[] = [];
   page.on('request', (r) => { if (r.method() === 'PUT' && r.url().includes('/years/')) puts.push(r.url()); });
