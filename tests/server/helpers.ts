@@ -17,7 +17,7 @@ export function makeApp(overrides: Partial<Deps> = {}) {
   writeFileSync(join(webRoot, 'viewer/index.html'), '<p>viewer</p>');
   writeFileSync(join(webRoot, 'admin/index.html'), '<p>admin</p>');
   writeFileSync(join(webRoot, 'assets/app.js'), 'console.log(1);');
-  const app = createApp({ store, now: () => clock.now, adminPasswordHash: adminHash, webRoot, ...overrides });
+  const app = createApp({ store, now: () => clock.now, adminPasswordHash: adminHash, webRoot, lang: 'it', ...overrides });
   return { app, store, clock, webRoot };
 }
 
