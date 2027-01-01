@@ -1,0 +1,86 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  checks:
+    name: Types, lint and unit tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm test
+
+  browser:
+    # One run covers both languages: the suite starts an Italian and an English server.
+    name: Browser tests (Italian and English)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e -- --forbid-only --reporter=github,html
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: playwright-report
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 7
+
+  docker:
+    name: Docker image (Italian and English)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - run: docker compose build
+      - name: Install as the README says
+        run: |
+          printf "ADMIN_PASSWORD_HASH='%s'\n" "$(printf ci-password | docker run --rm -i chat-rewind node scripts/hash-admin-password.ts)" > .env
+          mkdir -p data && sudo chown 1000:1000 data
+      - name: Each language is served, switching without a rebuild
+        run: |
+          expect_language() {
+            docker compose up -d
+            page=$(curl -sSf --retry 30 --retry-delay 1 --retry-all-errors http://localhost:3000/admin)
+            grep -F "<html lang=\"$1\">" <<< "$page"
+          }
+          cp .env base.env
+          expect_language it
+          { cat base.env; echo 'APP_LANGUAGE=en'; } > .env
+          expect_language en
+          { cat base.env; echo 'APP_LANGUAGE=it'; } > .env
+          expect_language it
+      - name: An unsupported language stops the server with a clear error
+        run: |
+          docker compose down
+          { cat base.env; echo 'APP_LANGUAGE=klingon'; } > .env
+          if output=$(docker compose run --rm rewind 2>&1); then echo 'the server started'; exit 1; fi
+          grep -F 'APP_LANGUAGE must be it or en' <<< "$output"
+      - if: failure()
+        run: docker compose logs
