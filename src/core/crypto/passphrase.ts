@@ -1,10 +1,13 @@
+import type { Lang } from '../lang';
 import { WORDS } from './wordlist';
+import { WORDS_EN } from './wordlist-en';
 
 const MIN_BITS = 50;
-const BITS_PER_WORD = Math.log2(WORDS.length);
+/** Only used to generate: a password opens its chat whatever the language is now. */
+const LISTS: Record<Lang, readonly string[]> = { it: WORDS, en: WORDS_EN };
 
-export const PASSPHRASE_WORDS = Math.max(4, Math.ceil(MIN_BITS / BITS_PER_WORD));
-export const PASSPHRASE_BITS = PASSPHRASE_WORDS * BITS_PER_WORD;
+/** How many words a password needs to reach MIN_BITS, and never fewer than 4. */
+export const passphraseWords = (lang: Lang): number => Math.max(4, Math.ceil(MIN_BITS / Math.log2(LISTS[lang].length)));
 
 /** Uniform integer in [0, n) via rejection sampling (no modulo bias). */
 export function randomIndex(
@@ -20,6 +23,7 @@ export function randomIndex(
   }
 }
 
-export function generatePassphrase(): string {
-  return Array.from({ length: PASSPHRASE_WORDS }, () => WORDS[randomIndex(WORDS.length)]).join(' ');
+export function generatePassphrase(lang: Lang = 'it'): string {
+  const words = LISTS[lang];
+  return Array.from({ length: passphraseWords(lang) }, () => words[randomIndex(words.length)]).join(' ');
 }

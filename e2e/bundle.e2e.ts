@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { expect, test } from '@playwright/test';
 import { WORDS } from '../src/core/crypto/wordlist.ts';
+import { WORDS_EN } from '../src/core/crypto/wordlist-en.ts';
 
 const WEB = join('dist', 'web');
 interface Chunk { file: string; imports?: string[]; dynamicImports?: string[]; css?: string[] }
@@ -25,15 +26,15 @@ function reachableFiles(entry: string): string[] {
 }
 
 // The minifier rewrites the array literal (e.g. into a dot-separated string), so match the first words with any short separator.
-const needle = new RegExp(WORDS.slice(0, 3).join('\\W{1,3}'));
+const needles = [WORDS, WORDS_EN].map((words) => new RegExp(words.slice(0, 3).join('\\W{1,3}')));
 
-test('viewer bundle excludes the passphrase word list', () => {
+test('viewer bundle excludes the passphrase word lists', () => {
   const files = reachableFiles('viewer/index.html');
   expect(files.length).toBeGreaterThan(0);
-  for (const f of files) expect(readFileSync(join(WEB, f), 'utf8'), f).not.toMatch(needle);
+  for (const f of files) for (const needle of needles) expect(readFileSync(join(WEB, f), 'utf8'), f).not.toMatch(needle);
 });
 
-test('admin bundle carries the word list', () => {
+test('admin bundle carries both word lists', () => {
   const files = reachableFiles('admin/index.html');
-  expect(files.some((f) => needle.test(readFileSync(join(WEB, f), 'utf8')))).toBe(true);
+  for (const needle of needles) expect(files.some((f) => needle.test(readFileSync(join(WEB, f), 'utf8')))).toBe(true);
 });

@@ -1,12 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { normalizePassword } from '../../../src/core/crypto/envelope';
-import {
-  PASSPHRASE_BITS,
-  PASSPHRASE_WORDS,
-  generatePassphrase,
-  randomIndex,
-} from '../../../src/core/crypto/passphrase';
+import { generatePassphrase, passphraseWords, randomIndex } from '../../../src/core/crypto/passphrase';
 import { WORDS } from '../../../src/core/crypto/wordlist';
+import { WORDS_EN } from '../../../src/core/crypto/wordlist-en';
 
 const OFFENSIVE_WORDS = [
   'cazzo', 'cazzi', 'cazzata', 'cazzate', 'coglione', 'coglioni', 'culo', 'culi', 'figa', 'fica',
@@ -20,32 +16,41 @@ const OFFENSIVE_WORDS = [
   'stupri', 'perdio', 'segata', 'tette', 'tetta', 'sgozzo', 'ammazzo',
   'cretina', 'cretine', 'idiota', 'idiote', 'scemo', 'scemi', 'fesso', 'fessa', 'babbeo', 'ebete', 'ebeti',
   'storpio', 'strage', 'stragi', 'droga', 'oppio', 'vomito', 'boiata', 'fetente',
+  'arousal', 'bastard', 'bitch', 'cunt', 'dick', 'fuck', 'groin', 'grope', 'hate', 'lusty', 'nazi', 'nigger', 'opium',
+  'penis', 'piss', 'porn', 'racism', 'rape', 'savage', 'sexual', 'shit', 'slut', 'strangle', 'suicide', 'thong', 'whore',
 ];
+const LISTS = { it: WORDS, en: WORDS_EN };
 
-describe('passphrase', () => {
+describe.each(['it', 'en'] as const)('passphrase in %s', (lang) => {
+  const words = LISTS[lang];
+  const count = passphraseWords(lang);
+
   it('wordlist contains no offensive words', () => {
-    expect(WORDS.filter((w) => OFFENSIVE_WORDS.includes(w))).toEqual([]);
+    expect(words.filter((w) => OFFENSIVE_WORDS.includes(w))).toEqual([]);
   });
-
   it('wordlist is unique, lowercase ASCII, 4-9 letters, and large enough', () => {
-    expect(new Set(WORDS).size).toBe(WORDS.length);
-    expect(WORDS.every((w) => /^[a-z]{4,9}$/.test(w))).toBe(true);
-    expect(WORDS.length).toBeGreaterThanOrEqual(4096);
-    expect(WORDS).toContain('amico'); // sanity: it is Italian ('casa' is not in the source list)
+    expect(new Set(words).size).toBe(words.length);
+    expect(words.every((w) => /^[a-z]{4,9}$/.test(w))).toBe(true);
+    expect(words.length).toBeGreaterThanOrEqual(4096);
+    expect(words).toContain({ it: 'amico', en: 'abacus' }[lang]); // sanity: it is in the right language
   });
   it('uses enough words for at least 50 bits', () => {
-    expect(PASSPHRASE_WORDS).toBeGreaterThanOrEqual(4);
-    expect(PASSPHRASE_BITS).toBeGreaterThanOrEqual(50);
-    expect((PASSPHRASE_WORDS - 1) * Math.log2(WORDS.length) < 50 || PASSPHRASE_WORDS === 4).toBe(true); // smallest such k
+    const bits = Math.log2(words.length);
+    expect(count).toBeGreaterThanOrEqual(4);
+    expect(count * bits).toBeGreaterThanOrEqual(50);
+    expect((count - 1) * bits < 50 || count === 4).toBe(true); // smallest such count
   });
   it('generates space-separated list words that survive normalization', () => {
-    const p = generatePassphrase();
+    const p = generatePassphrase(lang);
     const parts = p.split(' ');
-    expect(parts).toHaveLength(PASSPHRASE_WORDS);
-    expect(parts.every((w) => WORDS.includes(w))).toBe(true);
+    expect(parts).toHaveLength(count);
+    expect(parts.every((w) => words.includes(w))).toBe(true);
     expect(normalizePassword(p)).toBe(p);
-    expect(generatePassphrase()).not.toBe(p);
+    expect(generatePassphrase(lang)).not.toBe(p);
   });
+});
+
+describe('randomIndex', () => {
   it('rejects biased random values', () => {
     const seq = [0xffffffff, 5];
     const fake = (buf: Uint32Array) => {
