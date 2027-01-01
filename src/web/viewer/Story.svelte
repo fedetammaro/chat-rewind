@@ -2,6 +2,7 @@
   import type { YearStats } from '../../core/stats/types.ts';
   import { SLIDES } from '../slides/components.ts';
   import { visibleSlides } from '../slides/rules.ts';
+  import { MESSAGES } from '../lib/copy.ts';
 
   let { stats, onDone }: { stats: YearStats; onDone: () => void } = $props();
   const ids = $derived(visibleSlides(stats).filter((id) => SLIDES[id] !== undefined));
@@ -30,8 +31,8 @@
     {#each ids as id, i (id)}<li class:done={i <= index}></li>{/each}
   </ol>
   <button class="tap" tabindex="-1" aria-hidden="true" onclick={tap}></button>
-  <button class="sr" onclick={prev}>Indietro</button>
-  <button class="sr" onclick={next}>Avanti</button>
+  <button class="sr" onclick={prev}>{MESSAGES.back}</button>
+  <button class="sr" onclick={next}>{MESSAGES.next}</button>
 </div>
 
 <style>

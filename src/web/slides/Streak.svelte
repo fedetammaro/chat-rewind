@@ -3,14 +3,15 @@
   import type { YearStats } from '../../core/stats/types.ts';
   import { fmtDay, fmtInt } from '../lib/format.ts';
   import SlideFrame, { rise } from './SlideFrame.svelte';
+  import { SLIDES_TEXT } from './copy.ts';
 
   let { stats }: { stats: YearStats } = $props();
   const s = $derived(stats.longestStreak);
 </script>
 
 <SlideFrame>
-  <h2 in:fly|global={rise(0)}>Vi siete scritti <span class="hero">{fmtInt(s.days)}</span> giorni di fila</h2>
-  <p in:fly|global={rise(1)}>Dal {fmtDay(s.start)} al {fmtDay(s.end)}</p>
+  <h2 in:fly|global={rise(0)}>{SLIDES_TEXT.streak[0]}<span class="hero">{fmtInt(s.days)}</span>{SLIDES_TEXT.streak[1]}</h2>
+  <p in:fly|global={rise(1)}>{SLIDES_TEXT.streakDates(fmtDay(s.start), fmtDay(s.end))}</p>
 </SlideFrame>
 
 <style>

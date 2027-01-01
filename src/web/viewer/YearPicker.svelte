@@ -1,10 +1,11 @@
 <script lang="ts">
   import type { YearInfo } from './flow.ts';
+  import { MESSAGES } from '../lib/copy.ts';
 
   let { years, current, onPick }: { years: YearInfo[]; current: number; onPick: (y: number) => void } = $props();
 </script>
 
-<div role="group" aria-label="Anno">
+<div role="group" aria-label={MESSAGES.year}>
   {#each years as { year } (year)}
     <button type="button" aria-pressed={year === current} onclick={() => onPick(year)}>{year}</button>
   {/each}

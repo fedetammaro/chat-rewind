@@ -4,6 +4,7 @@
   import { fmtInt } from '../lib/format.ts';
   import SlideFrame, { rise } from './SlideFrame.svelte';
   import RankList from './RankList.svelte';
+  import { SLIDES_TEXT } from './copy.ts';
 
   let { stats }: { stats: YearStats } = $props();
   const top = $derived(stats.reactions?.top ?? []);
@@ -11,7 +12,7 @@
 </script>
 
 <SlideFrame>
-  <h2 in:fly|global={rise(0)}>Le reazioni più usate: <span class="hero">{top[0]?.key}</span></h2>
+  <h2 in:fly|global={rise(0)}>{SLIDES_TEXT.reactions[0]}<span class="hero">{top[0]?.key}</span>{SLIDES_TEXT.reactions[1]}</h2>
   <div in:fly|global={rise(1)}><RankList {rows} /></div>
 </SlideFrame>
 

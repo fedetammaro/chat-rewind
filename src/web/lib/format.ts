@@ -1,15 +1,17 @@
-import type { MediaKind } from '../../core/model.ts';
 import type { Quote, YearStats } from '../../core/stats/types.ts';
+import { FORMAT } from './copy.ts';
+import { LOCALE } from './lang.ts';
 
 const TZ = 'Europe/Rome';
-const num = new Intl.NumberFormat('it-IT', { useGrouping: 'always' });
-const dayFmt = new Intl.DateTimeFormat('it-IT', { timeZone: TZ, day: 'numeric', month: 'short' });
-const timeFmt = new Intl.DateTimeFormat('it-IT', { timeZone: TZ, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
-const weekdayFmt = new Intl.DateTimeFormat('it-IT', { timeZone: 'UTC', weekday: 'long' });
+const num = new Intl.NumberFormat(LOCALE, { useGrouping: 'always' });
+const dayFmt = new Intl.DateTimeFormat(LOCALE, { timeZone: TZ, day: 'numeric', month: 'short' });
+const timeFmt = new Intl.DateTimeFormat(LOCALE, { timeZone: TZ, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
+const weekdayFmt = new Intl.DateTimeFormat(LOCALE, { timeZone: 'UTC', weekday: 'long' });
 
 const noDot = (s: string) => s.replace('.', '');
 
 export const fmtInt = (n: number): string => num.format(n);
+export const fmtMessages = (n: number): string => FORMAT.messages(fmtInt(n));
 export const fmtPct = (share: number): string => `${Math.round(share * 100)}%`;
 export const fmtDelta = (pct: number): string => `${pct > 0 ? '+' : ''}${Math.round(pct)}%`;
 export const fmtDay = (date: string): string => noDot(dayFmt.format(new Date(`${date}T12:00:00Z`)));
@@ -30,32 +32,28 @@ export function fmtDuration(seconds: number): string {
 
 export function coverageNote(c: YearStats['coverage']): string | null {
   if (c.fullYear) return null;
-  return `Dati dal ${noDot(dayFmt.format(c.first))} al ${noDot(dayFmt.format(c.last))}`;
+  return FORMAT.coverage(noDot(dayFmt.format(c.first)), noDot(dayFmt.format(c.last)));
 }
 
 export function joinNames(names: string[]): string {
   if (names.length <= 1) return names.join('');
-  return `${names.slice(0, -1).join(', ')} e ${names[names.length - 1]}`;
+  return `${names.slice(0, -1).join(', ')} ${FORMAT.and} ${names[names.length - 1]}`;
 }
 
 export function peopleLabel(stats: YearStats): string {
-  if (stats.kind === 'group') return `«${stats.title}»`;
+  if (stats.kind === 'group') return FORMAT.quoted(stats.title);
   const names = Object.entries(stats.totals.bySender).sort((a, b) => b[1] - a[1]).map(([n]) => n);
   return joinNames(names);
 }
 
 export function fmtYearOverYear(prev: NonNullable<YearStats['previousYear']>, year: number): string {
   const last = year - 1;
-  return prev.deltaPct === null ? `${fmtInt(prev.messages)} messaggi nel ${last}` : `${fmtDelta(prev.deltaPct)} rispetto al ${last}`;
+  return prev.deltaPct === null ? FORMAT.inYear(fmtMessages(prev.messages), last) : FORMAT.comparedWith(fmtDelta(prev.deltaPct), last);
 }
-
-const MEDIA_LABELS: Record<MediaKind, string> = {
-  photo: '📷 Foto', video: '🎬 Video', voice: '🎤 Vocale', sticker: 'Sticker', gif: 'GIF', file: '📎 File', other: 'Allegato',
-};
 
 /** A caption-less media message has an empty text: show its kind instead. */
 export function quoteText(q: Quote): string {
-  return q.text !== '' || q.media === undefined ? q.text : MEDIA_LABELS[q.media];
+  return q.text !== '' || q.media === undefined ? q.text : FORMAT.media[q.media];
 }
 
 export function mediaTotal(m: YearStats['media']): number {

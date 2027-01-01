@@ -4,17 +4,19 @@
   import { fmtDuration } from '../lib/format.ts';
   import SlideFrame, { rise } from './SlideFrame.svelte';
   import RankList from './RankList.svelte';
+  import { SLIDES_TEXT } from './copy.ts';
 
   let { stats }: { stats: YearStats } = $props();
   const sorted = $derived(
     Object.entries(stats.replyMedianSeconds).flatMap(([name, s]) => (s === null ? [] : [{ name, s }])).sort((a, b) => a.s - b.s),
   );
   const rows = $derived(sorted.map(({ name, s }) => ({ label: name, value: fmtDuration(s) })));
+  const heading = $derived(SLIDES_TEXT.replySpeed(sorted[0]?.name ?? ''));
 </script>
 
 <SlideFrame>
   <h2 in:fly|global={rise(0)}>
-    {sorted[0]?.name} risponde più in fretta: <span class="hero">{fmtDuration(sorted[0]?.s ?? 0)}</span>
+    {heading[0]}<span class="hero">{fmtDuration(sorted[0]?.s ?? 0)}</span>{heading[1]}
   </h2>
   <div in:fly|global={rise(1)}><RankList {rows} /></div>
 </SlideFrame>

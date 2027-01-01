@@ -22,7 +22,7 @@
 <section class="recap" bind:this={section}>
   <div class="glow"></div>
   <div class="content">
-    <h1 in:fly|global={rise(0)}>Il vostro {stats.year} ✨</h1>
+    <h1 in:fly|global={rise(0)}>{MESSAGES.recapTitle(stats.year)}</h1>
     {#if note}<p class="note">{note}</p>{/if}
     <div class="tiles">
       {#each tiles as id (id)}

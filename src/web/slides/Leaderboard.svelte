@@ -4,6 +4,7 @@
   import { TITLE_NAMES } from '../lib/copy.ts';
   import { fmtInt } from '../lib/format.ts';
   import SlideFrame, { rise } from './SlideFrame.svelte';
+  import { SLIDES_TEXT } from './copy.ts';
 
   let { stats }: { stats: YearStats } = $props();
   const members = $derived(
@@ -15,7 +16,7 @@
 </script>
 
 <SlideFrame>
-  <h2 in:fly|global={rise(0)}>La classifica del gruppo</h2>
+  <h2 in:fly|global={rise(0)}>{SLIDES_TEXT.leaderboard}</h2>
   <ol in:fly|global={rise(1)}>
     {#each members as m (m.name)}
       <li data-member>

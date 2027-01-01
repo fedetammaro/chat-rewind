@@ -4,14 +4,15 @@
   import { fmtPct } from '../lib/format.ts';
   import SlideFrame, { rise } from './SlideFrame.svelte';
   import Quote from './Quote.svelte';
+  import { SLIDES_TEXT } from './copy.ts';
 
   let { stats }: { stats: YearStats } = $props();
 </script>
 
 <SlideFrame>
-  <h2 in:fly|global={rise(0)}>Il <span class="hero">{fmtPct(stats.nightOwl.share)}</span> dei vostri messaggi arriva di notte</h2>
+  <h2 in:fly|global={rise(0)}>{SLIDES_TEXT.nightOwl[0]}<span class="hero">{fmtPct(stats.nightOwl.share)}</span>{SLIDES_TEXT.nightOwl[1]}</h2>
   {#if stats.nightOwl.latest}
-    <p in:fly|global={rise(1)}>Il più tardivo:</p>
+    <p in:fly|global={rise(1)}>{SLIDES_TEXT.nightOwlLatest}</p>
     <div in:fly|global={rise(2)}><Quote quote={stats.nightOwl.latest} /></div>
   {/if}
 </SlideFrame>
