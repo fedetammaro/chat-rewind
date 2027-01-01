@@ -115,6 +115,8 @@ npx playwright install chromium
 npm run check   # types, lint, unit tests and browser tests
 ```
 
+GitHub Actions runs the same checks on every pull request and on `main`, and also installs the Docker image in both languages.
+
 The code is split into `src/core` (parsing, statistics, encryption), `src/server` (API and SQLite storage) and `src/web` (the admin and the viewer, in Svelte).
 
 ## License
